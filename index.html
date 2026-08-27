@@ -428,6 +428,13 @@ try {
         });
 
         document.getElementById("leaderboardList").innerHTML = html;
+    ranking.forEach(function(candidate) {
+    const voteElement = document.getElementById("votes" + candidate.number);
+
+    if (voteElement) {
+        voteElement.textContent = candidate.votes;
+    }
+});
 
     } catch (error) {
 
