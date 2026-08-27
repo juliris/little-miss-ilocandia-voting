@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Miss Ilocandia 2026 - Online Voting</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff5fb, #f3e8ff);
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #6a1b9a, #d81b60);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.welcome {
+    text-align: center;
+    padding: 25px;
+}
+
+.welcome h2 {
+    color: #7b1fa2;
+}
+
+#candidates {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px 20px 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.candidate {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 2px solid #f1c6df;
+}
+
+.candidate h2 {
+    color: #7b1fa2;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.location {
+    color: #d81b60;
+    font-weight: bold;
+}
+
+.photo {
+    width: 100%;
+    height: 300px;
+    background: #eeeeee;
+    border-radius: 15px;
+    margin: 15px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-weight: bold;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.votes {
+    font-size: 17px;
+}
+
+.votes strong {
+    color: #d81b60;
+    font-size: 22px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #d81b60, #7b1fa2);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
+.leaderboard {
+    max-width: 900px;
+    margin: 20px auto 50px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.leaderboard h2 {
+    text-align: center;
+    color: #7b1fa2;
+}
+
+.rank {
+    background: #fafafa;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+footer {
+    background: #6a1b9a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 900px) {
+    #candidates {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #candidates {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👑 LITTLE MISS ILOCANDIA 2026</h1>
+    <p>ONLINE VOTING</p>
+</header>
+
+<section class="welcome">
+    <h2>✨ SUPPORT YOUR FAVORITE CANDIDATE ✨</h2>
+    <p>Every vote counts!</p>
+</section>
+
+<section id="candidates">
+
+<div class="candidate">
+<h2>#1 LEONOR TAMBAN</h2>
+<p class="location">ILOCOS NORTE</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes1">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%231+%E2%80%93+LEONOR+TAMBAN', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#2 VANESSA CASTILLO</h2>
+<p class="location">ILOCOS SUR</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes2">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%232+%E2%80%93+VANESSA+CASTILLO', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#3 NERIDA SOLIVEN</h2>
+<p class="location">LA UNION</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes3">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%233%E2%80%93+NERIDA+SOLIVEN', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#4 LILY ABAN</h2>
+<p class="location">PANGASINAN</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes4">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%234+%E2%80%93+LILY+ABAN', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#5 SHIRLEY MAE PARAGON</h2>
+<p class="location">ABRA</p>
+<div class="photo">
+<img src="candidate5.jpg" alt="Shirley Mae Paragon">
+</div>
+<p class="votes">Votes: <strong id="votes5">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%235+%E2%80%93+SHIRLEY+MAE+PARAGON', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#6 LORNA AGAMOS</h2>
+<p class="location">PANGASINAN</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes6">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%236+%E2%80%93+LORNA+AGAMOS', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#7 SHANE FARAWE</h2>
+<p class="location">MOUNTAIN PROVINCE</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes7">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%237+%E2%80%93+SHANE+FARAWE', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#8 ELIZABETH HENDERSON</h2>
+<p class="location">BAGUIO – BENGUET</p>
+<div class="photo">
+<img src="candidate8.jpg" alt="Elizabeth Henderson">
+</div>
+<p class="votes">Votes: <strong id="votes8">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%238+%E2%80%93+ELIZABETH+HENDERSON', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#9 ANA PARAN</h2>
+<p class="location">ISABELA</p>
+<div class="photo">PHOTO</div>
+<p class="votes">Votes: <strong id="votes9">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%239+%E2%80%93+ANA+PARAN', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#10 JOY PRINCESS ALARCON</h2>
+<p class="location">CAGAYAN</p>
+<div class="photo">
+<img src="candidate10.jpg" alt="Joy Princess Alarcon">
+</div>
+<p class="votes">Votes: <strong id="votes10">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2310+%E2%80%93+JOY+PRINCESS+ALARCON', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#11 MARISTELLA BUENAVISTA</h2>
+<p class="location">TUGUEGARAO CITY</p>
+<div class="photo">
+<img src="candidate11.jpg" alt="Maristella Buenavista">
+</div>
+<p class="votes">Votes: <strong id="votes11">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2311+%E2%80%93+MARISTELLA+BUENAVISTA', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#12 GEORGIA SALVE</h2>
+<p class="location">NUEVA VIZCAYA</p>
+<div class="photo">
+<img src="candidate12.jpg" alt="Georgia Salve">
+</div>
+<p class="votes">Votes: <strong id="votes12">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2312+%E2%80%93+GEORGIA+SALVE', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#13 TRISHA MELENDEZ</h2>
+<p class="location">TARLAC</p>
+<div class="photo">
+<img src="candidate13.jpg" alt="Trisha Melendez">
+</div>
+<p class="votes">Votes: <strong id="votes13">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2313+%E2%80%93+TRISHA+MELENDEZ', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#14 CHLOE MATILDE CASTILLO</h2>
+<p class="location">ZAMBALES</p>
+<div class="photo">
+<img src="candidate14.jpg" alt="Chloe Matilde Castillo">
+</div>
+<p class="votes">Votes: <strong id="votes14">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2314+%E2%80%93+CHLOE+MATILDE+CASTILLO', '_blank')">VOTE NOW</button>
+</div>
+
+<div class="candidate">
+<h2>#15 RICCA AMADOR</h2>
+<p class="location">APAYAO</p>
+<div class="photo">
+<img src="candidate15.jpg" alt="Ricca Amador">
+</div>
+<p class="votes">Votes: <strong id="votes15">0</strong></p>
+<button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYcq9Fsrg3RpFhS9v2HvxOs46MVuvRJkmtZ4TXmzvQW7QvDw/viewform?usp=pp_url&entry.1730127253=Candidate+%2315%E2%80%93+RICCA+AMADOR', '_blank')">VOTE NOW</button>
+</div>
+
+</section>
+
+<section class="leaderboard">
+<h2>🏆 CURRENT LEADERBOARD</h2>
+
+<div id="leaderboardList"></div>
+
+</section>
+
+<footer>
+<p>© 2026 Little Miss Ilocandia | Online Voting</p>
+</footer>
+
+<script>
+
+let votes = {};
+
+for (let i = 1; i <= 15; i++) {
+    votes[i] = 0;
+}
+
+const candidateNames = {
+    1: "LEONOR TAMBAN",
+    2: "VANESSA CASTILLO",
+    3: "NERIDA SOLIVEN",
+    4: "LILY ABAN",
+    5: "SHIRLEY MAE PARAGON",
+    6: "LORNA AGAMOS",
+    7: "SHANE FARAWE",
+    8: "ELIZABETH HENDERSON",
+    9: "ANA PARAN",
+    10: "JOY PRINCESS ALARCON",
+    11: "MARISTELLA BUENAVISTA",
+    12: "GEORGIA SALVE",
+    13: "TRISHA MELENDEZ",
+    14: "CHLOE MATILDE CASTILLO",
+    15: "RICCA AMADOR"
+};
+
+const locations = {
+    1: "ILOCOS NORTE",
+    2: "ILOCOS SUR",
+    3: "LA UNION",
+    4: "PANGASINAN",
+    5: "ABRA",
+    6: "PANGASINAN",
+    7: "MOUNTAIN PROVINCE",
+    8: "BAGUIO – BENGUET",
+    9: "ISABELA",
+    10: "CAGAYAN",
+    11: "TUGUEGARAO CITY",
+    12: "NUEVA VIZCAYA",
+    13: "TARLAC",
+    14: "ZAMBALES",
+    15: "APAYAO"
+};
+
+function addVote(candidate) {
+
+const formLink = "https://docs.google.com/forms/d/e/1FAIpQLSdn2RVUgjLXbNi9EjGTOAeJgLwn-XFKwPADfPwOmcEZxXgAsg/viewform?usp=dialog";
+
+    window.open(formLink, "_blank");
+}
+
+  
+async function updateLeaderboard() {
+
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSVG1EYCZWTFo2XHu6lfRtx61E24D_L_qkpMYHFUK8zSgfBbIHEV1qT2sZYzrI3apIgXCFJOfltCzkB/pub?gid=2100226735&single=true&output=csv";
+
+try {
+
+        const response = await fetch(sheetURL);
+        const csvText = await response.text();
+
+        const rows = csvText.split("\n").map(row => row.split(","));
+
+        let ranking = [];
+
+        for (let i = 1; i <= 15; i++) {
+
+            let candidateName = candidateNames[i];
+            let totalVotes = 0;
+
+            rows.forEach(function(row) {
+
+                if (row[0] && row[0].trim() === candidateName.trim()) {
+                    totalVotes = parseInt(row[1]) || 0;
+                }
+
+            });
+
+            ranking.push({
+                number: i,
+                name: candidateName,
+                votes: totalVotes
+            });
+        }
+
+        ranking.sort(function(a, b) {
+            return b.votes - a.votes;
+        });
+
+        let html = "";
+
+        ranking.forEach(function(candidate, index) {
+
+            html += `
+            <div class="rank">
+                ${index + 1}. Candidate #${candidate.number}
+                — ${candidate.name}
+                — ${candidate.votes} votes
+            </div>
+            `;
+
+        });
+
+        document.getElementById("leaderboardList").innerHTML = html;
+
+    } catch (error) {
+
+        console.error("Unable to load voting results:", error);
+
+        document.getElementById("leaderboardList").innerHTML =
+            "Unable to load latest voting results.";
+
+    }
+}
+
+updateLeaderboard();
+
+</script>
+
+</body>
+</html>
