@@ -396,9 +396,9 @@ try {
 
             rows.forEach(function(row) {
 
-                if (row[0] && row[0].trim() === candidateName.trim()) {
-                    totalVotes = parseInt(row[1]) || 0;
-                }
+              if (row[0] && row[0].includes(candidateName.trim())) {
+    totalVotes = parseInt(row[1]) || 0;
+}
 
             });
 
